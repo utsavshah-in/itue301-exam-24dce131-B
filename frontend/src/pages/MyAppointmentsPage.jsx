@@ -98,7 +98,12 @@ export default function MyAppointmentsPage() {
 
   return (
     <div className="container">
-      <h2>My Appointments</h2>
+      <div className="page-header">
+        <h2>My Appointments</h2>
+        <p className="page-subtitle">
+          Track your upcoming visits, filter by status or visit mode, and cancel booked slots.
+        </p>
+      </div>
 
       <div className="card filters-row">
         <div className="form-group">
@@ -135,23 +140,28 @@ export default function MyAppointmentsPage() {
       {error && <div className="error-msg">{error}</div>}
 
       {!loading && !error && filteredAppointments.length === 0 && (
-        <p>No appointments found.</p>
+        <div className="card">
+          <p style={{ margin: 0, color: '#64748b' }}>No appointments found matching your filters.</p>
+        </div>
       )}
 
-      {!loading &&
-        filteredAppointments.map((appt) => (
-          <AppointmentCard
-            key={appt._id}
-            appointmentNo={appt.appointmentNo}
-            doctorName={appt.doctorId?.name || 'Doctor'}
-            date={appt.date}
-            timeSlot={appt.timeSlot}
-            visitType={appt.visitType}
-            status={appt.status}
-            fee={appt.fee}
-            onCancel={handleCancel}
-          />
-        ))}
+      {!loading && filteredAppointments.length > 0 && (
+        <div className="appointments-grid">
+          {filteredAppointments.map((appt) => (
+            <AppointmentCard
+              key={appt._id}
+              appointmentNo={appt.appointmentNo}
+              doctorName={appt.doctorId?.name || 'Doctor'}
+              date={appt.date}
+              timeSlot={appt.timeSlot}
+              visitType={appt.visitType}
+              status={appt.status}
+              fee={appt.fee}
+              onCancel={handleCancel}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

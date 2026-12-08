@@ -47,7 +47,7 @@ export default function BookAppointmentPage() {
       } finally {
         if (!ignore) setLoadingDoctors(false);
       }
-    }
+    } 
     fetchDoctors();
     return () => {
       ignore = true;
@@ -99,9 +99,14 @@ export default function BookAppointmentPage() {
   };
 
   return (
-    <div className="container">
-      <div className="card">
+    <div className="container" style={{ maxWidth: '620px' }}>
+      <div className="page-header">
         <h2>Book Appointment</h2>
+        <p className="page-subtitle">
+          Select a specialist, date, time slot, and visit mode (video visits get 20% off).
+        </p>
+      </div>
+      <div className="card">
         {loadingDoctors ? (
           <p className="status-msg">Loading doctors...</p>
         ) : (
@@ -170,12 +175,15 @@ export default function BookAppointmentPage() {
               </select>
             </div>
 
-            <p style={{ fontSize: '1.05rem', fontWeight: 700 }}>
-              Payable fee: ₹{payableFee}
-            </p>
+            <div className="fee-banner">
+              <span>Payable fee: ₹{payableFee}</span>
+              <span style={{ fontSize: '0.82rem', fontWeight: 500 }}>
+                {visitType === 'video' ? '20% Video Discount Applied' : 'Standard Consultation'}
+              </span>
+            </div>
 
-            <button type="submit" className="btn" disabled={submitting || !doctorId}>
-              {submitting ? 'Booking...' : 'Book Appointment'}
+            <button type="submit" className="btn btn-full" disabled={submitting || !doctorId}>
+              {submitting ? 'Booking...' : 'Confirm Booking'}
             </button>
           </form>
         )}

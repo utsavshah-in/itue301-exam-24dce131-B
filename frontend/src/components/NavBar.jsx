@@ -13,6 +13,7 @@ export default function NavBar() {
   return (
     <nav className="navbar">
       <Link to={token ? '/my-appointments' : '/'} className="navbar-brand">
+        <span className="brand-dot" />
         MediSlot
       </Link>
       <div className="navbar-links">
@@ -22,7 +23,7 @@ export default function NavBar() {
             <Link to="/book">Book Appointment</Link>
             <Link to="/my-appointments">My Appointments</Link>
             {role === 'doctor' && <Link to="/doctor">Doctor Panel</Link>}
-            <span>({user?.name})</span>
+            <span className="user-chip">{user?.name}</span>
             <button type="button" className="btn btn-secondary" onClick={handleLogout}>
               Logout
             </button>

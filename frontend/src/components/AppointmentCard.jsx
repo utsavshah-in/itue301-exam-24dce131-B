@@ -28,30 +28,43 @@ export default function AppointmentCard({
   const badgeColor = STATUS_COLORS[status] || '#6b7280';
 
   return (
-    <div className="card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-        <strong>
-          #{appointmentNo}
-          {visitType === 'video' && <span className="video-tag">VIDEO</span>}
-        </strong>
-        <span className="pill" style={{ backgroundColor: badgeColor }}>
-          {status}
-        </span>
+    <div className="card appt-card">
+      <div>
+        <div className="appt-card-header">
+          <span className="appt-no">
+            #{appointmentNo}
+            {visitType === 'video' && <span className="video-tag">VIDEO</span>}
+          </span>
+          <span className="pill" style={{ backgroundColor: badgeColor }}>
+            {status}
+          </span>
+        </div>
+
+        <div className="appt-meta">
+          <div className="appt-meta-item">
+            <strong>Doctor</strong>
+            {doctorName}
+          </div>
+          <div className="appt-meta-item">
+            <strong>Date & Time</strong>
+            {formatDateDDMMYYYY(date)} · {timeSlot}
+          </div>
+          <div className="appt-meta-item">
+            <strong>Visit Type</strong>
+            {visitType}
+          </div>
+          <div className="appt-meta-item">
+            <strong>Fee</strong>
+            ₹{fee}
+          </div>
+        </div>
       </div>
-      <p style={{ margin: '4px 0' }}>
-        <strong>Doctor:</strong> {doctorName}
-      </p>
-      <p style={{ margin: '4px 0' }}>
-        <strong>Date:</strong> {formatDateDDMMYYYY(date)} | <strong>Time:</strong> {timeSlot}
-      </p>
-      <p style={{ margin: '4px 0' }}>
-        <strong>Visit Type:</strong> {visitType} | <strong>Fee:</strong> ₹{fee}
-      </p>
+
       {status === 'booked' && (
         <button
           type="button"
           className="btn btn-danger"
-          style={{ marginTop: '10px' }}
+          style={{ marginTop: '14px', alignSelf: 'flex-start' }}
           onClick={() => onCancel(appointmentNo)}
         >
           Cancel

@@ -67,7 +67,7 @@ Measured using `npm run build` (`vite build`) in `/frontend`:
 | Build State | Main JS Bundle | Main JS Size (Raw / Gzip) | Lazy Chunk (`DoctorPanel`) |
 | :--- | :--- | :--- | :--- |
 | Before `React.lazy` (static import) | `dist/assets/index-CtrUzbww.js` | `176.20 kB` / `57.08 kB` | None (bundled in main JS) |
-| After `React.lazy` + `Suspense` | `dist/assets/index-Cr6Sk1x7.js` | `177.20 kB` / `57.59 kB` | `dist/assets/DoctorPanel-CijG1UoH.js` (`0.43 kB` / `0.31 kB` gzip) |
+| After `React.lazy` + `Suspense` | `dist/assets/index-DN_MNmKu.js` | `178.39 kB` / `57.94 kB` | `dist/assets/DoctorPanel-BZPFh7Xr.js` (`0.60 kB` / `0.36 kB` gzip) |
 
 ## Cache Response-Time Evidence (Task 5b)
 

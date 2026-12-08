@@ -53,9 +53,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="container">
+    <div className="auth-container">
       <div className="card">
-        <h2>{isRegister ? 'Patient Registration' : 'MediSlot Login'}</h2>
+        <div className="page-header">
+          <h2>{isRegister ? 'Patient Registration' : 'MediSlot Login'}</h2>
+          <p className="page-subtitle">
+            {isRegister
+              ? 'Create a patient account to book clinic visits.'
+              : 'Sign in to manage your clinic appointments.'}
+          </p>
+        </div>
         {error && <div className="error-msg">{error}</div>}
         <form onSubmit={handleSubmit}>
           {isRegister && (
@@ -65,6 +72,7 @@ export default function LoginPage() {
                 <input
                   id="name"
                   type="text"
+                  placeholder="Aarohi Desai"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -75,6 +83,7 @@ export default function LoginPage() {
                 <input
                   id="phone"
                   type="text"
+                  placeholder="9876501234"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   pattern="\d{10}"
@@ -88,6 +97,7 @@ export default function LoginPage() {
             <input
               id="email"
               type="email"
+              placeholder="patient@medislot.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -98,17 +108,18 @@ export default function LoginPage() {
             <input
               id="password"
               type="password"
+              placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
-          <button type="submit" className="btn" disabled={loading}>
+          <button type="submit" className="btn btn-full" disabled={loading}>
             {loading ? 'Please wait...' : isRegister ? 'Register' : 'Login'}
           </button>
         </form>
-        <p style={{ marginTop: '14px' }}>
-          {isRegister ? 'Already have an account?' : 'New patient?'}{' '}
+        <div className="auth-footer">
+          <span>{isRegister ? 'Already have an account?' : 'New patient?'}</span>
           <button
             type="button"
             className="btn btn-secondary"
@@ -117,9 +128,9 @@ export default function LoginPage() {
               setError('');
             }}
           >
-            {isRegister ? 'Switch to Login' : 'Create Patient Account'}
+            {isRegister ? 'Switch to Login' : 'Create Account'}
           </button>
-        </p>
+        </div>
       </div>
     </div>
   );
